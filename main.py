@@ -13,7 +13,7 @@ load_dotenv()
 
 MIN_SCORE = 7
 MIN_SALARY = 7000
-
+EXCLUDE_WORDS = ["senior", "lead", "head of", "principal", "manager", "kierownik", "dyrektor", "starszy"]
 
 def detect_source(url):
     for name in ["linkedin", "pracuj", "justjoin"]:
@@ -22,13 +22,14 @@ def detect_source(url):
     return "other"
 
 def is_suitable(v):
+    title = str(v.get("title", "")).lower()
+    too_senior = any(word in title for word in EXCLUDE_WORDS)
     location = str(v.get("location", "")).lower()
     in_warsaw = "warszaw" in location or "warsaw" in location
     b2b_only = v.get("b2b_only") is True
     salary = v.get("salary_min")
     low_salary = isinstance(salary, (int, float)) and salary < MIN_SALARY
-    return in_warsaw and not b2b_only and not low_salary
-    return in_warsaw and not b2b_only
+    return in_warsaw and not b2b_only and not low_salary and not too_senior
 
 def write_rows(ws, rows):
     for attempt in range(3):
