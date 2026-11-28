@@ -17,7 +17,8 @@ Rules: contract must be umowa o prace or umowa zlecenia (B2B is NOT suitable).
 Internship (staz) is OK. Any work schedule is OK. Roles that check AI answers are OK.
 
 Below is the text of a job alert email. Extract all vacancies and return ONLY a JSON list.
-Each item has fields: title, company, location, url, score (0-10), fit, reason, b2b_only.
+Each item has fields: title, company, location, url, score (0-10), fit, reason, b2b_only, salary_min.
+salary_min is the lower bound of the monthly GROSS salary in PLN as a number (convert hourly x160 and yearly /12); null if no salary is stated or it is not in PLN.
 b2b_only is true ONLY if the email says the contract is B2B and does not mention umowa o prace or umowa zlecenia; otherwise false.
 If there are no vacancies, return [].
 

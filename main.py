@@ -12,6 +12,7 @@ from job_scorer import score_email
 load_dotenv()
 
 MIN_SCORE = 7
+MIN_SALARY = 7000
 
 
 def detect_source(url):
@@ -24,6 +25,9 @@ def is_suitable(v):
     location = str(v.get("location", "")).lower()
     in_warsaw = "warszaw" in location or "warsaw" in location
     b2b_only = v.get("b2b_only") is True
+    salary = v.get("salary_min")
+    low_salary = isinstance(salary, (int, float)) and salary < MIN_SALARY
+    return in_warsaw and not b2b_only and not low_salary
     return in_warsaw and not b2b_only
 
 def write_rows(ws, rows):
