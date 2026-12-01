@@ -61,7 +61,7 @@ def main():
     for text in fetch_email_texts(days=4):
         rows = []
         for v in score_email(text):
-            url = v.get("url", "")
+            url = v.get("url") or ""
             key = url.split("?")[0]
             try:
                 score = float(v.get("score", 0))
