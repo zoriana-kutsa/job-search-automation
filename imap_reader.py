@@ -13,6 +13,8 @@ load_dotenv()
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+SENDERS = ["linkedin.com", "pracuj.pl", "justjoin.it"]
+
 
 def decode(value):
     try:
@@ -56,9 +58,12 @@ def fetch_email_texts(days=4, limit=40):
     mail = imaplib.IMAP4_SSL("imap.gmail.com")
     mail.login(os.getenv("GMAIL_ADDRESS"), os.getenv("GMAIL_APP_PASSWORD"))
     mail.select("INBOX", readonly=True)
-    _, data = mail.search(None, f'(SINCE "{since}")')
-    ids = data[0].split()
-    print(f"Emails found: {len(ids)}, reading last {min(len(ids), limit)}")
+    ids = set()
+    for sender in SENDERS:
+        _, data = mail.search(None, f'(SINCE "{since}" FROM "{sender}")')
+        ids.update(data[0].split())
+    ids = sorted(ids, key=int)
+    print(f"Emails from job sites: {len(ids)}, reading last {min(len(ids), limit)}")
     texts = []
     for num in ids[-limit:]:
         _, msg_data = mail.fetch(num, "(BODY.PEEK[])")
