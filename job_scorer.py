@@ -14,7 +14,9 @@ UNAVAILABLE = set()
 PROMPT = """You evaluate job vacancies for a candidate. Candidate skills: SQL, Power BI,
 Excel, Python/pandas, AI, proofreading. Languages: Polish and Ukrainian.
 Rules: contract must be umowa o prace or umowa zlecenia (B2B is NOT suitable).
-Internship (staz) is OK. Any work schedule is OK. Roles that check AI answers are OK.
+Internship (staz) is OK. Any work schedule is OK. Roles that check AI answers are OK. 
+Highly relevant: ANY vacancy where advanced Excel is required or strongly preferred (zaawansowany Excel, tabele przestawne, formuly, WYSZUKAJ.PIONOWO, XLOOKUP, Power Query, makra, VBA). Give these vacancies a score of 7 or higher when the other requirements are realistic for a junior or entry-level candidate. This applies to any field: data analyst, BI analyst, fakturzysta, asystent ksiegowosci, controlling, reporting and others.
+Do not penalize these vacancies for not matching the IT skills list.
 
 Below is the text of a job alert email. Extract all vacancies and return ONLY a JSON list.
 Each item has fields: title, company, location, url, score (0-10), fit, reason, b2b_only, salary_min.
